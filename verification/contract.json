@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K Direct3D 12 适配器与描述符堆预算规划器，校验特性级别(110/120/121/122)、描述符堆容量上限与设备丢失状态。",
+  "domain": "特性级别、描述符数量与设备丢失状态共 24 组 D3D 适配器验证。",
+  "mutant": [
+    "    if !core::valid_feature_level(req.feature_level) {",
+    "    if req.feature_level < 100 {"
+  ]
+}
