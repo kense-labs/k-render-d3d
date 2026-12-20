@@ -1,4 +1,4 @@
-namespace core;
+namespace render_d3d_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace render_d3d;
 
 import std;
-import .internal.core;
+import .internal.render_d3d_core;
 
 struct D3dAdapterSpec {
     feature_level:     i64  = 121,
@@ -29,7 +29,7 @@ fn open_adapter(req: D3dAdapterSpec&) -> D3dAdapter {
     if req.removed {
         return D3dAdapter { ok: false, rc: 1, .. };
     }
-    if !core::valid_feature_level(req.feature_level) {
+    if !render_d3d_core::valid_feature_level(req.feature_level) {
         return D3dAdapter { ok: false, rc: 2, .. };
     }
     if req.cbv_srv_uav_count <= 0 || req.cbv_srv_uav_count > 1000000 {
