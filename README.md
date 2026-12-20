@@ -1,6 +1,6 @@
 # k-render-d3d
 
-K1466 · 微软图形后端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1466 · 微软图形后端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K Direct3D 12 适配器与描述符堆预算规划器，校验特性级别(110/120/121/122)、描述符堆容量上限与设备丢失状态。
 
@@ -11,7 +11,7 @@ K1466 · 微软图形后端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import render_d3d;`：
 
 ```sh
-k add kense-labs/k-render-d3d --version "^0.1.0"
+k add kense-labs/k-render-d3d --version "^0.1.1"
 k lock
 k audit
 ```

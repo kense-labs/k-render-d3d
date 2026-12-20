@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `cc8f836a3ea4d51003be604a6364381b4e0123ef`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c74b33e692e4872f1361e733181a11f7c3bdeaf3`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K Direct3D 12 适配器与描述符堆预算规划器，校验特性级别(110/120/121/122)、描述符堆容量上限与设备丢失状态。
 - [独立判据及枚举](model.k) 生成 12 个观察值，期望为真的有 2 个，为假的有 10 个。
 - 输入边界为特性级别、描述符数量与设备丢失状态共 24 组 D3D 适配器验证。
-- 契约文件 SHA-256 为 `89588b365f8af2c2bf43e1d79caf2df0727f6ace6d7c30ec092f478b681c5312`。
+- 契约文件 SHA-256 为 `15a6258a3b97e68fbf1280e3db64413381b68513b96067c7a24e21399b15501b`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::valid_feature_level(req.feature_level) {` 改为 `    if req.feature_level < 100 {` 后，第 2 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !render_d3d_core::valid_feature_level(req.feature_level) {` 改为 `    if req.feature_level < 100 {` 后，第 2 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
