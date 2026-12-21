@@ -17,7 +17,7 @@ struct D3dAdapter {
     heap_bytes:    i64  = 0,
 }
 
-fn d3d_diagnostic(rc: i64) -> const u8[:] {
+inline fn d3d_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "device_removed"; }
     if rc == 2 { return "unsupported_feature_level"; }
@@ -25,7 +25,7 @@ fn d3d_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn open_adapter(req: D3dAdapterSpec&) -> D3dAdapter {
+inline fn open_adapter(req: D3dAdapterSpec&) -> D3dAdapter {
     if req.removed {
         return D3dAdapter { ok: false, rc: 1, .. };
     }
